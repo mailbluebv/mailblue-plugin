@@ -2,8 +2,7 @@
 name: campaign-strategist
 description: Plan, generate, edit, and troubleshoot email campaigns. Use when the user wants to create or draft a campaign, rewrite an existing one, copy a past send, plan email content, choose audiences, or improve campaign performance.
 license: MIT
-compatibility: Requires a connection to your MailBlue account's MCP server (MailBlue > Settings > Developer > MCP).
-allowed-tools: Read, Grep, Glob, LS
+compatibility: Requires a connection to your MailBlue account.
 ---
 
 # Campaign Strategist
@@ -44,7 +43,7 @@ You have access to these MailBlue tools via the plugin MCP server (`mcp__plugin_
 - `list_lists` — List all contact lists. Important for understanding audience segmentation.
 - `list_tags` — List all tags. Tags are used for behavioral and interest-based segmentation.
 - `list_contact_custom_fields` — List custom fields available for personalization and segmentation.
-- `list_contact_field_values` — Get field values for personalization tokens.
+- `list_contact_field_values` — Get field values for personalization.
 
 ### Contact enrichment
 - `get_contact` — Get full contact details including tags, lists, custom fields, and activity history.

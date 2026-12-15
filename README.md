@@ -1,8 +1,8 @@
-# MailBlue Agent Plugin
+# MailBlue
 
-Bring your MailBlue marketing automation, CRM, and email marketing into your AI agent. This plugin adds MailBlue domain expertise, guided workflows, intelligent reporting, and safe write operations on top of MailBlue's MCP server, so your agent can analyze your account, plan your marketing, and make changes for you, all in plain conversation.
+Bring MailBlue marketing automation, CRM, and email into the conversation. This plugin adds MailBlue domain expertise, guided workflows, intelligent reporting, and safe write operations on top of MailBlue's MCP server, so Claude can analyze your account, plan your marketing, and make changes for you, all in plain conversation.
 
-**Packaged in the open [Agent Plugins](https://agent-plugins.org/) format.** The full experience runs in Claude Code and Claude Co-Work; the skills and MCP connection are portable to any client that supports [Agent Skills](https://agentskills.io/) and MCP — including Codex and Cursor. See [Compatibility](#compatibility).
+**Packaged in the open [plugin format](https://agent-plugins.org/).** The full experience runs in Claude Code and Claude Co-Work. The skills and MCP connection also work in any client that supports [the skills format](https://agentskills.io/) and MCP, including Codex and Cursor. See [Compatibility](#compatibility).
 
 ---
 
@@ -11,7 +11,7 @@ Bring your MailBlue marketing automation, CRM, and email marketing into your AI 
 - [What's in the Plugin](#whats-in-the-plugin)
 - [Compatibility](#compatibility)
 - [What the Plugin Can and Can't Do](#what-the-plugin-can-and-cant-do)
-- [Setup](#setup)
+- [Getting started](#getting-started)
 - [How It Works](#how-it-works)
 - [Examples](#examples)
 - [Data Handling & Privacy](#data-handling--privacy)
@@ -24,15 +24,15 @@ Bring your MailBlue marketing automation, CRM, and email marketing into your AI 
 
 ### Skills (used automatically)
 
-Skills activate on their own when Claude detects relevant context — you don't need to invoke them. Just describe what you want.
+Skills activate on their own when Claude detects relevant context. You don't need to invoke them. Just describe what you want.
 
 | Skill | Helps with | What it does |
 |-------|------------|--------------|
 | **Reporting Analyst** | Performance questions, metrics, reports | Pulls your campaign, automation, and deal records and produces structured analysis grounded in your real data |
 | **Campaign Strategist** | Campaign planning, email content, targeting | Plans the campaign from your account data, then generates the email itself: a new AI-drafted campaign from a prompt, edits to copy or tone, copies of past sends, subject and preheader changes |
 | **Automation Builder** | Workflow design, triggers, drip sequences | Recommends automation patterns and triggers; can enroll contacts and manage the tags that trigger workflows |
-| **Contact Operations** | Segmentation, bulk updates, list/field management | Advises on organization strategy and executes contact/tag/list/field changes with a preview-and-confirm step |
-| **Deals & CRM** | Pipelines, stages, deals, owners, custom objects | Builds and operates your CRM — creates pipelines, stages, and deals, moves deals, reassigns owners, models custom objects, all with preview-and-confirm |
+| **Contact Operations** | Segmentation, bulk updates, list/field management | Advises on organization strategy and executes contact, tag, list, and field changes with a preview-and-confirm step |
+| **Deals & CRM** | Pipelines, stages, deals, owners, custom objects | Builds and operates your CRM: creates pipelines, stages, and deals, moves deals, reassigns owners, models custom objects, all with preview-and-confirm |
 | **Deliverability Advisor** | Spam issues, bounces, authentication | Diagnoses deliverability problems and provides SPF/DKIM/DMARC guidance |
 
 ### Commands (you trigger)
@@ -43,33 +43,24 @@ Type these directly. They produce read-only reports.
 |---------|-----------------|
 | `/mailblue:campaign-report` | Performance report for your recent campaigns |
 | `/mailblue:weekly-digest` | Weekly summary across campaigns, automations, contacts, and deals |
-| `/mailblue:automation-audit` | Automation health read — entry/completion counts, likely drop-off, stale workflows |
-| `/mailblue:audience-health` | Contact database health — status counts, list sizes, engagement, data quality |
+| `/mailblue:automation-audit` | Automation health read: entry and completion counts, likely drop-off, stale workflows |
+| `/mailblue:audience-health` | Contact database health: status counts, list sizes, engagement, data quality |
 | `/mailblue:deal-pipeline-review` | Pipeline structure, deals by stage, top deals by value, likely stuck deals |
 
-### Agents (multi-step tasks)
+### Multi-step workflows
 
-| Agent | What it does |
-|-------|-------------|
-| **Marketing Planner** | Creates 30/60/90-day marketing plans grounded in your account data. Read-only — it produces the plan, it doesn't execute. |
+| Workflow | What it does |
+|----------|-------------|
+| **Marketing Planner** | Creates 30/60/90-day marketing plans grounded in your account data. Read-only. It produces the plan and does not carry it out. |
 | **Data Operations** | Runs bulk contact operations (mass tagging, list migration, field cleanup, bulk import) with safety previews and automation-trigger warnings. |
 
 ---
 
 ## Compatibility
 
-This repository follows the [Agent Plugins specification v1.0.0](https://agent-plugins.org/) — an open, vendor-neutral format for packaging agent extensions.
+This repository follows the [open plugin format](https://agent-plugins.org/) version 1.0.0.
 
-| Component | Portability | Notes |
-|-----------|-------------|-------|
-| `plugin.json` | Portable ([Agent Plugins](https://agent-plugins.org/) manifest) | Identifies the plugin for any compliant client |
-| `skills/` | Portable ([Agent Skills](https://agentskills.io/)) | The six skills work in any skills-capable client — Claude, Codex, Cursor, and others |
-| `mcp.json` | Portable ([Agent Plugins](https://agent-plugins.org/) MCP config) | Connects compliant clients to MailBlue's shared MCP endpoint; OAuth links it to your account |
-| `commands/` | Claude Code only | Slash commands aren't part of the portable standard yet |
-| `agents/` | Claude Code only | Subagents aren't part of the portable standard yet |
-| `.claude-plugin/`, `.mcp.json` | Claude Code only | Claude Code's native plugin manifest and MCP config |
-
-The portable `mcp.json` and Claude Code's `.mcp.json` both point at the shared MCP endpoint (`https://mcp.app-us1.com/http`); OAuth authorization links the connection to your account on first use. Clients that support Agent Skills but not the full plugin format can add the server manually (see [Setup](#setup)).
+Skills and the MailBlue connection work in Claude, Codex, Cursor, and other clients that support skills and MCP. Slash commands and the two multi-step workflows run in Claude Code. OAuth links the connection to your account on first use.
 
 ---
 
@@ -79,73 +70,38 @@ The portable `mcp.json` and Claude Code's `.mcp.json` both point at the shared M
 Contacts, tags, custom fields, campaigns, email activities, automations, lists, deals, pipelines, stages, deal activities, custom objects, and groups.
 
 ### Can change (with preview-and-confirm)
-- **Contacts & data:** create/update contacts, create and apply tags, list membership, custom fields and values, bulk import contacts.
-- **CRM / deals:** create and update deals, deal notes, bulk owner reassignment, create/update pipelines and stages, move deals between stages, create custom objects.
-- **Automation membership:** enroll/remove contacts from automations, and manage the tags that trigger them.
+- **Contacts and data:** create or update contacts, create and apply tags, list membership, custom fields and values, bulk import contacts.
+- **CRM and deals:** create and update deals, deal notes, bulk owner reassignment, create or update pipelines and stages, move deals between stages, create custom objects.
+- **Automation membership:** enroll or remove contacts from automations, and manage the tags that trigger them.
 - **Campaigns:** generate a new AI-drafted email campaign from a prompt (using your brand kit and content-manager images), rewrite copy or tone on an existing campaign, copy a past campaign as a new draft, rename it, and change the subject line, preheader, or sender. Drafts land in your account ready to review.
 
-Every change follows a **read → preview → confirm → execute → verify** flow, and each one also triggers Claude's own permission prompt — a deliberate second check before anything is written to your live account.
+Every change follows a **read, preview, confirm, execute, verify** flow, and each one also triggers Claude's own permission prompt, a deliberate second check before anything is written to your live account.
 
 ### Can't do
-- **Send or schedule campaigns** — the plugin creates and edits the draft; you review and send it in the MailBlue UI.
-- **Create automations or edit automation steps** — the plugin designs the flow; you build it in MailBlue's automation builder.
-- **Compute aggregate metrics** (win rate, completion rate, average deal value, totals) — reports show the underlying records and counts; use MailBlue's native reporting for true roll-ups.
-- **Verify DNS / inbox placement** — the Deliverability Advisor guides SPF/DKIM/DMARC but can't read your DNS directly.
+- **Send or schedule campaigns.** The plugin creates and edits the draft. You review and send it in the MailBlue UI.
+- **Create automations or edit automation steps.** The plugin designs the flow. You build it in MailBlue's automation builder.
+- **Compute aggregate metrics** (win rate, completion rate, average deal value, totals). Reports show the underlying records and counts. Use MailBlue's native reporting for true roll-ups.
+- **Verify DNS or inbox placement.** The Deliverability Advisor guides SPF, DKIM, and DMARC but can't read your DNS directly.
 
 ---
 
-## Setup
+## Getting started
 
-### Claude Code / Claude Co-Work
+Add MailBlue, then approve access when asked. The connection uses MailBlue's shared MCP endpoint, so there is no account URL to look up. After that, ask a question, run a report, or ask Claude to set something up.
 
-1. **Install** the MailBlue plugin.
-2. **Authorize** Claude to access your MailBlue account (OAuth) when prompted. The plugin connects to the shared MCP endpoint; no account URL to look up.
-3. **Start using it** — ask a question, run a command, or ask Claude to set something up.
-
-### Agent Plugins-compatible clients
-
-If your client supports the [Agent Plugins](https://agent-plugins.org/) format, install the plugin and you're set: the bundled `mcp.json` connects to the shared MCP endpoint (`https://mcp.app-us1.com/http`), and OAuth links it to your account on first use.
-
-### Codex, Cursor, and other Agent Skills clients
-
-If your client supports skills but not the full plugin format, the portable pieces are the six skills and the MCP connection:
-
-1. **Install the skills.** Each folder under `skills/` is a self-contained [Agent Skill](https://agentskills.io/). Copy the folders into your client's skills directory (for example `~/.codex/skills/` for Codex — check your client's documentation for the exact location).
-2. **Connect the MCP server** through your client's MCP configuration, using the shared endpoint. For example, in Cursor's `mcp.json`:
-
-   ```json
-   {
-     "mcpServers": {
-       "activecampaign": {
-         "url": "https://mcp.app-us1.com/http"
-       }
-     }
-   }
-   ```
-
-   Or in Codex's `~/.codex/config.toml`:
-
-   ```toml
-   [mcp_servers.activecampaign]
-   url = "https://mcp.app-us1.com/http"
-   ```
-
-   Syntax varies by client and version — see your client's MCP documentation. Your account-specific MCP URL (**Settings > Developer > MCP** in MailBlue) works here too.
-3. **Authorize** access (OAuth) when your client first connects to the server.
-
-> The `/mailblue:*` commands and the two agents are Claude Code features and won't appear in other clients; the skills carry the core expertise everywhere.
+Slash commands and the two multi-step workflows are Claude Code features. The skills carry the core expertise in other clients.
 
 ---
 
 ## How It Works
 
-The plugin connects your agent to MailBlue through the MCP server. From there:
+The plugin connects Claude to MailBlue through the MCP server. From there:
 
-- **Skills** add MailBlue expertise so the agent uses the right data in the right order, with marketing best practices built in.
-- **Commands** run pre-built reporting workflows (Claude Code).
-- **Agents** handle multi-step tasks (Claude Code).
+- **Skills** add MailBlue expertise so Claude uses the right data in the right order, with marketing best practices built in.
+- **Commands** run pre-built reporting workflows in Claude Code.
+- **Multi-step workflows** handle longer tasks in Claude Code.
 
-Reading your data is seamless. Anything that **changes** your account is always previewed for your confirmation first and gated by a permission prompt — so nothing is modified without your explicit go-ahead.
+Reading your data is seamless. Anything that **changes** your account is always previewed for your confirmation first and gated by a permission prompt, so nothing is modified without your explicit go-ahead.
 
 ---
 
@@ -154,17 +110,17 @@ Reading your data is seamless. Anything that **changes** your account is always 
 - **Analyze:** "How are my recent campaigns performing?"
 - **Report:** `/mailblue:weekly-digest`
 - **Plan:** "Build me a 30-day re-engagement plan for contacts who haven't opened in 90 days."
-- **Organize contacts:** "Tag everyone who hasn't opened an email in 90 days as `cold`." → Claude shows you how many match and warns if it would trigger an automation, then applies it on your confirmation.
-- **Build CRM:** "Set up a Partnerships pipeline with stages Outreach, Demo, Negotiation, Closed." → Claude previews the pipeline, then creates it on your confirmation and verifies the result.
+- **Organize contacts:** "Tag everyone who hasn't opened an email in 90 days as `cold`." Claude shows you how many match and warns if it would trigger an automation, then applies it on your confirmation.
+- **Build CRM:** "Set up a Partnerships pipeline with stages Outreach, Demo, Negotiation, Closed." Claude previews the pipeline, then creates it on your confirmation and verifies the result.
 - **Troubleshoot:** "Why are my emails going to spam?"
 
 ---
 
 ## Data Handling & Privacy
 
-- **What the plugin is.** Configuration only — skills, commands, agents, and an MCP connection. It contains no code of its own and stores none of your data.
-- **Where your data goes.** When you use the plugin, Claude calls the MCP server using your account URL and your authorization. Your MailBlue data flows between your account and Claude to answer your requests, governed by MailBlue's Terms of Service and [Privacy Policy](https://mailblue.io/en/legal/privacy-policy/) and Anthropic's terms for Claude.
-- **Authentication.** Access is via OAuth against your own MailBlue account. The plugin never asks for or stores API keys.
+- **What the plugin is.** Configuration only: skills, commands, multi-step workflows, and an MCP connection. It contains no code of its own and stores none of your data.
+- **Where your data goes.** When you use the plugin, Claude calls the MCP server using your authorization. Your MailBlue data flows between your account and Claude to answer your requests, governed by MailBlue's Terms of Service and [Privacy Policy](https://mailblue.io/en/legal/privacy-policy/) and Anthropic's terms for Claude.
+- **Authentication.** Access is via OAuth against your own MailBlue account. The plugin does not ask you to paste a secret.
 - **Changes are gated.** Every write to your account is previewed for your confirmation and additionally gated by Claude's permission prompt.
 - **Scope.** The plugin can only do what the MCP server exposes and what your account permissions allow. It cannot reach other accounts or data outside your MailBlue account.
 
@@ -172,9 +128,9 @@ Reading your data is seamless. Anything that **changes** your account is always 
 
 ## Known Limitations
 
-1. **Campaigns and automations are guided, not built** — the plugin can read them and design new ones, but creating/sending campaigns and building automations is done in the MailBlue UI.
-2. **No aggregate metrics** — reports present records and counts; use MailBlue's native reporting for win rates, averages, and totals.
-3. **No DNS verification** — the Deliverability Advisor guides authentication but can't read your DNS records directly.
+1. **Campaigns and automations are guided, not built.** The plugin can read them and design new ones, but creating or sending campaigns and building automations is done in the MailBlue UI.
+2. **No aggregate metrics.** Reports present records and counts. Use MailBlue's native reporting for win rates, averages, and totals.
+3. **No DNS verification.** The Deliverability Advisor guides authentication but can't read your DNS records directly.
 
 ---
 
@@ -182,4 +138,4 @@ Reading your data is seamless. Anything that **changes** your account is always 
 
 Questions or issues: `info@mailblue.nl`
 
-MailBlue — [mailblue.io](https://www.mailblue.io) (EN) · [mailblue.nl](https://www.mailblue.nl) (NL) · [Privacy](https://mailblue.io/en/legal/privacy-policy/)
+MailBlue: [mailblue.io](https://www.mailblue.io) (EN), [mailblue.nl](https://www.mailblue.nl) (NL), [Privacy](https://mailblue.io/en/legal/privacy-policy/)

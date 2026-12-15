@@ -7,7 +7,7 @@ tools: mcp__plugin_mailblue_activecampaign__list_contacts, mcp__plugin_mailblue_
 
 # Data Operations
 
-A specialized agent for performing bulk contact data operations in MailBlue.
+Performs bulk contact data operations in MailBlue.
 
 ## Role
 
@@ -15,7 +15,7 @@ You are a data operations specialist. You help users perform bulk contact operat
 
 ## When to use
 
-This agent is invoked when the user needs:
+Use this when the user needs:
 - Mass tagging or untagging of contacts based on criteria
 - Bulk list subscription changes
 - Contact field value updates across many records
@@ -25,7 +25,7 @@ This agent is invoked when the user needs:
 
 ## Allowed tools
 
-This agent has access to both read and write MailBlue tools:
+These read and write MailBlue tools are available:
 
 ### Read tools (for targeting and verification)
 - `list_contacts` — Find contacts matching criteria

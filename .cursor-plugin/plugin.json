@@ -1,9 +1,8 @@
 {
   "name": "mailblue",
   "displayName": "MailBlue",
-  "version": "0.0.2",
-  "description": "Marketing automation, CRM, and email marketing powered by MailBlue. Manage contacts, campaigns, automations, deals, and get AI-powered marketing insights from your AI agent.",
-  "mcpServers": "./mcp.json",
+  "version": "0.0.3",
+  "description": "Marketing automation, CRM, and email marketing powered by MailBlue. Manage contacts, campaigns, automations, deals, and get AI-powered marketing insights in conversation.",
   "author": {
     "name": "MailBlue",
     "email": "info@mailblue.nl",

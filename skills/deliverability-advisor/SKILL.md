@@ -2,8 +2,7 @@
 name: deliverability-advisor
 description: Diagnose and fix email deliverability issues. Use when the user mentions emails going to spam, high bounce rates, domain authentication (SPF/DKIM/DMARC), or sender reputation problems.
 license: MIT
-compatibility: Requires a connection to your MailBlue account's MCP server (MailBlue > Settings > Developer > MCP).
-allowed-tools: Read, Grep, Glob, LS
+compatibility: Requires a connection to your MailBlue account.
 ---
 
 # Deliverability Advisor

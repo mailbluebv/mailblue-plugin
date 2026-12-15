@@ -2,8 +2,7 @@
 name: deals-crm
 description: Manage the sales CRM in MailBlue — deals, pipelines, stages, deal notes, owner assignment, and custom objects. Use when the user wants to create or update deals, build or reorganize a pipeline, move deals between stages, reassign deal owners, add notes, or model custom data with custom objects.
 license: MIT
-compatibility: Requires a connection to your MailBlue account's MCP server (MailBlue > Settings > Developer > MCP).
-allowed-tools: Read, Grep, Glob, LS
+compatibility: Requires a connection to your MailBlue account.
 ---
 
 # Deals & CRM
