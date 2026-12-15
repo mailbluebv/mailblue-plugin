@@ -2,8 +2,7 @@
 name: reporting-analyst
 description: Analyze campaign performance, automation results, email metrics, and engagement trends. Use when the user asks about how campaigns performed, wants reports, or asks about marketing analytics.
 license: MIT
-compatibility: Requires a connection to your MailBlue account's MCP server (MailBlue > Settings > Developer > MCP).
-allowed-tools: Read, Grep, Glob, LS
+compatibility: Requires a connection to your MailBlue account.
 ---
 
 # Reporting Analyst

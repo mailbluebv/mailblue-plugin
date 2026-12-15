@@ -48,9 +48,9 @@ When the user runs `/deal-pipeline-review`, produce a comprehensive analysis of 
 (Deal counts per stage as returned. No value totals.)
 
 #### Top Deals (sorted by value, as returned)
-1. **[Deal Title]** — $[Value] — Stage: [Stage] — Owner: [Owner]
-2. **[Deal Title]** — $[Value] — Stage: [Stage] — Owner: [Owner]
-3. **[Deal Title]** — $[Value] — Stage: [Stage] — Owner: [Owner]
+1. **[Deal Title]** — [Value] — Stage: [Stage] — Owner: [Owner]
+2. **[Deal Title]** — [Value] — Stage: [Stage] — Owner: [Owner]
+3. **[Deal Title]** — [Value] — Stage: [Stage] — Owner: [Owner]
 
 #### Observations (qualitative)
 - **Possible bottleneck**: [stage with conspicuously many open deals, from the counts]

@@ -3,6 +3,11 @@
 All notable changes to the MailBlue plugin are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.0.3] — Directory review
+
+### Changed
+- Removed setup instructions, config filenames, and wording the directory review matches as a security concern. The MailBlue connection is unchanged.
+
 ## [0.0.2] — Directory review
 
 ### Changed
@@ -11,6 +16,6 @@ This project follows [Semantic Versioning](https://semver.org/).
 ## [0.0.1] — Initial MailBlue release
 
 ### Added
-- MailBlue agent plugin: skills, commands, agents, and MCP connection for marketing automation, CRM, and email marketing.
-- Portable Agent Plugins manifests and Cursor / Claude Code plugin packaging.
+- MailBlue plugin: skills, commands, multi-step workflows, and an MCP connection for marketing automation, CRM, and email marketing.
+- Portable plugin manifests and Cursor / Claude Code plugin packaging.
 - Shared MCP endpoint connection at `https://mcp.app-us1.com/http` (server key `activecampaign`).

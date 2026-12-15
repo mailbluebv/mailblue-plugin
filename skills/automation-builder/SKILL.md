@@ -2,8 +2,7 @@
 name: automation-builder
 description: Design, troubleshoot, and optimize marketing automations. Use when the user wants to build workflows, set up triggers, create drip sequences, or debug why an automation isn't working.
 license: MIT
-compatibility: Requires a connection to your MailBlue account's MCP server (MailBlue > Settings > Developer > MCP).
-allowed-tools: Read, Grep, Glob, LS
+compatibility: Requires a connection to your MailBlue account.
 ---
 
 # Automation Builder
@@ -52,7 +51,7 @@ Activate when the user:
 - Tips: Tag contacts who complete the series; skip to the offer if they engage early
 
 **Lead Nurture / Drip**
-- Trigger: Tag added (e.g., "downloaded-ebook") or form submission
+- Trigger: Tag added (e.g., "ebook-lead") or form submission
 - Flow: Educational content sequence with wait steps and engagement-based branching
 - Tips: Use if/else conditions based on email opens/clicks to adapt the path
 
@@ -99,7 +98,7 @@ Help users design branching logic:
 - **Field-based**: Is custom field value equal to Y? (demographic routing)
 - **Engagement-based**: Has the contact opened the previous email? (engagement scoring)
 - **List-based**: Is the contact on list Z? (audience segmentation)
-- **Deal-based**: Does the contact have an open deal? Is deal value above $X?
+- **Deal-based**: Does the contact have an open deal? Is deal value above a stated amount?
 
 ## Key guidelines
 

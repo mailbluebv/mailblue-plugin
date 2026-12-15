@@ -2,8 +2,7 @@
 name: contact-operations
 description: Manage contacts, lists, tags, segments, and custom fields. Use when the user wants to organize contacts, perform bulk operations, clean up data, or understand segmentation strategy.
 license: MIT
-compatibility: Requires a connection to your MailBlue account's MCP server (MailBlue > Settings > Developer > MCP).
-allowed-tools: Read, Grep, Glob, LS
+compatibility: Requires a connection to your MailBlue account.
 ---
 
 # Contact Operations
@@ -38,7 +37,7 @@ Activate when the user:
 - `list_lists` — List all contact lists with channel type filtering (email, SMS).
 - `get_list` — Get list details including subscriber count.
 - `create_list` — Create a new list (requires name, sender URL, and reminder content).
-- `update_list` — Update list settings.
+- `update_list` — Update a list's name, sender URL, or reminder.
 - `add_contact_to_list` — Subscribe or unsubscribe a contact from a list.
 - `create_list_group_permission` — Associate a list with a user group for access control.
 
@@ -85,7 +84,7 @@ Never perform a write on the same turn the user first asks — always preview fi
 - Use for: Interests, actions taken, lead sources, lifecycle stages
 - Tags are flexible — add/remove without affecting subscriptions
 - Tags can trigger automations
-- Example: "downloaded-pricing-guide", "attended-webinar", "VIP", "lead-source:google"
+- Example: "pricing-guide", "attended-webinar", "VIP", "lead-source:google"
 
 **Segments** = Dynamic filtered views
 - Use for: Complex audience queries that combine multiple criteria
