@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "activecampaign": {
-      "type": "streamable-http",
-      "url": "https://mcp.app-us1.com/http"
-    }
-  }
-}

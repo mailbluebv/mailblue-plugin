@@ -3,6 +3,15 @@
 All notable changes to the MailBlue plugin are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] — New logo and MailBlue domain
+
+### Changed
+- Added the MailBlue logo to the plugin listing.
+- The MCP connection now uses `https://mcp.mailblue.io/http`. You may need to sign in again.
+
+### Removed
+- The two multi-step workflows and the packaging files for other clients. This package now contains only what Claude uses.
+
 ## [0.0.3] — Directory review
 
 ### Changed

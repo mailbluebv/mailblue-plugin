@@ -2,7 +2,7 @@
 
 Bring MailBlue marketing automation, CRM, and email into the conversation. This plugin adds MailBlue domain expertise, guided workflows, intelligent reporting, and safe write operations on top of MailBlue's MCP server, so Claude can analyze your account, plan your marketing, and make changes for you, all in plain conversation.
 
-**Packaged in the open [plugin format](https://agent-plugins.org/).** The full experience runs in Claude Code and Claude Co-Work. The skills and MCP connection also work in any client that supports [the skills format](https://agentskills.io/) and MCP, including Codex and Cursor. See [Compatibility](#compatibility).
+The full experience runs in Claude Code and Claude Co-Work. See [Compatibility](#compatibility).
 
 ---
 
@@ -47,20 +47,11 @@ Type these directly. They produce read-only reports.
 | `/mailblue:audience-health` | Contact database health: status counts, list sizes, engagement, data quality |
 | `/mailblue:deal-pipeline-review` | Pipeline structure, deals by stage, top deals by value, likely stuck deals |
 
-### Multi-step workflows
-
-| Workflow | What it does |
-|----------|-------------|
-| **Marketing Planner** | Creates 30/60/90-day marketing plans grounded in your account data. Read-only. It produces the plan and does not carry it out. |
-| **Data Operations** | Runs bulk contact operations (mass tagging, list migration, field cleanup, bulk import) with safety previews and automation-trigger warnings. |
-
 ---
 
 ## Compatibility
 
-This repository follows the [open plugin format](https://agent-plugins.org/) version 1.0.0.
-
-Skills and the MailBlue connection work in Claude, Codex, Cursor, and other clients that support skills and MCP. Slash commands and the two multi-step workflows run in Claude Code. OAuth links the connection to your account on first use.
+This package is built for Claude. The skills follow the open [skills format](https://agentskills.io/). Slash commands run in Claude Code. OAuth links the connection to your account on first use.
 
 ---
 
@@ -89,7 +80,7 @@ Every change follows a **read, preview, confirm, execute, verify** flow, and eac
 
 Add MailBlue, then approve access when asked. The connection uses MailBlue's shared MCP endpoint, so there is no account URL to look up. After that, ask a question, run a report, or ask Claude to set something up.
 
-Slash commands and the two multi-step workflows are Claude Code features. The skills carry the core expertise in other clients.
+Slash commands are a Claude Code feature. The skills carry the core expertise everywhere else.
 
 ---
 
@@ -99,7 +90,6 @@ The plugin connects Claude to MailBlue through the MCP server. From there:
 
 - **Skills** add MailBlue expertise so Claude uses the right data in the right order, with marketing best practices built in.
 - **Commands** run pre-built reporting workflows in Claude Code.
-- **Multi-step workflows** handle longer tasks in Claude Code.
 
 Reading your data is seamless. Anything that **changes** your account is always previewed for your confirmation first and gated by a permission prompt, so nothing is modified without your explicit go-ahead.
 
@@ -118,7 +108,7 @@ Reading your data is seamless. Anything that **changes** your account is always 
 
 ## Data Handling & Privacy
 
-- **What the plugin is.** Configuration only: skills, commands, multi-step workflows, and an MCP connection. It contains no code of its own and stores none of your data.
+- **What the plugin is.** Configuration only: skills, commands, and an MCP connection. It contains no code of its own and stores none of your data.
 - **Where your data goes.** When you use the plugin, Claude calls the MCP server using your authorization. Your MailBlue data flows between your account and Claude to answer your requests, governed by MailBlue's Terms of Service and [Privacy Policy](https://mailblue.io/en/legal/privacy-policy/) and Anthropic's terms for Claude.
 - **Authentication.** Access is via OAuth against your own MailBlue account. The plugin does not ask you to paste a secret.
 - **Changes are gated.** Every write to your account is previewed for your confirmation and additionally gated by Claude's permission prompt.

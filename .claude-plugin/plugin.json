@@ -1,7 +1,8 @@
 {
   "name": "mailblue",
   "displayName": "MailBlue",
-  "version": "0.0.3",
+  "version": "0.1.3",
+  "icon": "./.claude-plugin/mailblue.png",
   "description": "Marketing automation, CRM, and email marketing powered by MailBlue. Manage contacts, campaigns, automations, deals, and get AI-powered marketing insights — all from Claude.",
   "author": {
     "name": "MailBlue",
